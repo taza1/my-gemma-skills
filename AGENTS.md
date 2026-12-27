@@ -21,14 +21,16 @@ Personal skills library for **Google AI Edge Gallery** (on-device Gemma on Andro
 
 - `src/skills/` — Authoritative skill source files (edit here).
 - `src/shared/` — Shared helpers inlined into built skills at build time by `scripts/build.js`.
-- `skills/` — **Generated output** loaded by Google AI Edge Gallery (**do not edit by hand**; run `npm run build`).
+- `skills/`, `CATALOG.md`, and `docs/API-CATALOGUE.md` — **Generated output** loaded by Google AI Edge Gallery / GitHub Pages (**do not edit by hand**; run `npm run build`).
 - `scripts/build.js` — Build pipeline.
 - `tests/` — Automated Node test suite (`tests/*.test.js`) and live smoke tests (`tests/live/*.live.js`).
-- `CATALOG.md`, `PROJECT-STATUS.md`, `site.config.json`, `docs/` — Skill catalog URLs, test status, installation, and on-device testing checklists.
+- `.nojekyll` — Required at repo root so GitHub Pages serves generated skills cleanly.
+- `PROJECT-STATUS.md`, `site.config.json`, `docs/` — Test status, installation, and on-device testing checklists.
 
 ## Guardrails
 
-- **Never hand-edit `skills/`:** Always edit `src/skills/` or `src/shared/` and run `npm run build` so generated output stays in sync.
-- **Run `npm test` before PR:** Ensure the build and all unit tests pass cleanly before opening a PR.
-- **Keep `CATALOG.md` and `PROJECT-STATUS.md` accurate** when adding, renaming, or updating skills.
+- **Never hand-edit `skills/`, `CATALOG.md`, or `docs/API-CATALOGUE.md`:** Always edit `src/skills/` or `src/shared/` and run `npm run build` so generated output stays in sync.
+- **Keep `npm test` 100% offline & zero npm deps:** Ensure the build and all unit tests pass cleanly with built-in Node.js LTS before opening a PR.
+- **Keep `.nojekyll` at repo root** so GitHub Pages serves `skills/` cleanly.
+- **Keep `PROJECT-STATUS.md` accurate** when adding, renaming, or updating skills.
 - **No secrets:** Keep personal API keys or tokens out of skill sources, `site.config.json`, and tests.
